@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Simulador interativo de cadeia alimentar - Explore a dinâmica de ecossistemas e observe como diferentes organismos interagem em um ambiente virtual">
+    <title>Simulador Trófico de Cadeia Alimentar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="main-title">
+                <span class="icon">🌿</span>
+                Simulador Trófico de Cadeia Alimentar
+            </h1>
+            <p class="subtitle">Explore a dinâmica de ecossistemas em tempo real</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Control Panel -->
+        <aside class="control-panel">
+            <div class="panel-section">
+                <h2 class="section-title">Adicionar Organismos</h2>
+
+                <!-- Plant Controls -->
+                <div class="organism-control" data-organism="plant">
+                    <div class="organism-header">
+                        <span class="organism-icon">🌱</span>
+                        <span class="organism-name">Plantas</span>
+                    </div>
+                    <div class="control-inputs">
+                        <input type="number" id="plant-amount" class="amount-input" min="0" max="5" value="5"
+                            placeholder="Quantidade">
+                        <button class="btn btn-add" data-add="plant">
+                            <span>+</span> Adicionar
+                        </button>
+                    </div>
+                    <div class="population-display">
+                        População: <span id="plant-population" class="population-value">0</span>
+                    </div>
+                </div>
+
+                <!-- Rabbit Controls -->
+                <div class="organism-control" data-organism="rabbit">
+                    <div class="organism-header">
+                        <span class="organism-icon">🐰</span>
+                        <span class="organism-name">Coelhos</span>
+                    </div>
+                    <div class="control-inputs">
+                        <input type="number" id="rabbit-amount" class="amount-input" min="0" max="5" value="3"
+                            placeholder="Quantidade">
+                        <button class="btn btn-add" data-add="rabbit">
+                            <span>+</span> Adicionar
+                        </button>
+                    </div>
+                    <div class="population-display">
+                        População: <span id="rabbit-population" class="population-value">0</span>
+                    </div>
+                </div>
+
+                <!-- Snake Controls -->
+                <div class="organism-control" data-organism="snake">
+                    <div class="organism-header">
+                        <span class="organism-icon">🐍</span>
+                        <span class="organism-name">Cobras</span>
+                    </div>
+                    <div class="control-inputs">
+                        <input type="number" id="snake-amount" class="amount-input" min="0" max="5" value="2"
+                            placeholder="Quantidade">
+                        <button class="btn btn-add" data-add="snake">
+                            <span>+</span> Adicionar
+                        </button>
+                    </div>
+                    <div class="population-display">
+                        População: <span id="snake-population" class="population-value">0</span>
+                    </div>
+                </div>
+
+                <!-- Boar Controls -->
+                <div class="organism-control" data-organism="boar">
+                    <div class="organism-header">
+                        <span class="organism-icon">🐗</span>
+                        <span class="organism-name">Javalis</span>
+                    </div>
+                    <div class="control-inputs">
+                        <input type="number" id="boar-amount" class="amount-input" min="0" max="5" value="1"
+                            placeholder="Quantidade">
+                        <button class="btn btn-add" data-add="boar">
+                            <span>+</span> Adicionar
+                        </button>
+                    </div>
+                    <div class="population-display">
+                        População: <span id="boar-population" class="population-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Visualization Area -->
+        <section class="visualization-area">
+            <!-- Environment Display -->
+            <div class="environment-container">
+                <h2 class="section-title">Ambiente Virtual</h2>
+                <div id="environment" class="environment">
+                    <!-- Decorative forest elements -->
+                    <div class="forest-decoration">
+                        <div class="sun">☀️</div>
+                        <div class="grass-layer">🌾🌿🌾🌱🌾🌿🌾🌱🌾🌿🌾🌱🌾🌿🌾🌱🌾🌿🌾</div>
+                        <div class="bushes">🌳🌲🌳🌲🌳🌲🌳</div>
+                    </div>
+                    <!-- Organisms will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Simulation Controls (Compact) -->
+            <div class="simulation-controls-compact">
+                <div class="controls-row">
+                    <button id="start-btn" class="btn btn-primary btn-compact">
+                        ▶️ Iniciar
+                    </button>
+                    <button id="pause-btn" class="btn btn-secondary btn-compact" disabled>
+                        ⏸️ Pausar
+                    </button>
+                    <button id="reset-btn" class="btn btn-danger btn-compact">
+                        🔄 Reiniciar
+                    </button>
+                    <div class="time-display-compact">
+                        Tempo: <span id="time-elapsed">0</span> ciclos
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Info Tooltip -->
+    <div id="tooltip" class="tooltip hidden">
+        <div class="tooltip-content">
+            <strong id="tooltip-name"></strong>
+            <p id="tooltip-info"></p>
+        </div>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Main Application Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
